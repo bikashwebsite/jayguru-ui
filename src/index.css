@@ -27,10 +27,8 @@ code {
 }
 
 /* =====================================================
-   🔥 MODAL DESIGN (BLUISH GLASS POPUP)
+   🔥 MODAL DESIGN (CENTER FIX)
 ===================================================== */
-
-/* ===== MODAL OVERLAY ===== */
 .modal {
   position: fixed;
   inset: 0;
@@ -41,13 +39,56 @@ code {
   background: rgba(0, 0, 30, 0.3);
   backdrop-filter: blur(6px);
 
+  overflow: hidden; /* 🔥 prevents scroll */
   z-index: 999999;
 }
 
-/* ===== MODAL BOX ===== */
-.custom-modal-content {
+/* =====================================================
+   🔥 FLIP CONTAINER
+===================================================== */
+.flip-container {
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔥 FIXED HEIGHT (MAIN FIX) */
+.flip-card {
   width: 350px;
-  max-width: 90%;
+  height: 440px; /* 🔥 IMPORTANT FIX */
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+/* Flip trigger */
+.flip-container.flipped .flip-card {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back */
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%; /* 🔥 IMPORTANT */
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+}
+
+/* Back side */
+.back {
+  transform: rotateY(180deg);
+}
+
+/* =====================================================
+   🔥 MODAL BOX
+===================================================== */
+.custom-modal-content {
+  width: 100%;
+  height: 100%; /* 🔥 MATCH FLIP CARD */
   padding: 28px;
   border-radius: 15px;
 
@@ -64,6 +105,10 @@ code {
     0 0 40px rgba(0, 0, 0, 0.6);
 
   animation: popup 0.4s ease;
+
+  display: flex;              /* 🔥 CENTER CONTENT */
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* ===== ANIMATION ===== */
@@ -88,7 +133,7 @@ code {
 .custom-modal-content input,
 .custom-modal-content select {
   width: 100%;
-  margin: 14px 0;
+  margin: 10px 0;
   padding: 10px;
 
   border-radius: 6px;
@@ -123,7 +168,7 @@ code {
 .btn-group {
   display: flex;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 15px;
 }
 
 .btn-group button {
@@ -148,7 +193,7 @@ code {
 }
 
 /* =====================================================
-   🔥 AUTH LINKS (UPDATED)
+   🔥 AUTH LINKS
 ===================================================== */
 .auth-links {
   display: flex;
@@ -159,18 +204,18 @@ code {
   font-size: 13px;
 }
 
-/* Forgot Password */
+/* Forgot */
 .auth-links a:first-child {
   color: #00c6ff;
 }
 
-/* Register (highlighted 🔥) */
+/* Register highlight */
 .auth-links a:last-child {
   color: #ffd700;
   font-weight: 500;
 }
 
-/* Hover effect */
+/* Hover */
 .auth-links a:hover {
   text-shadow: 0 0 8px currentColor;
 }
